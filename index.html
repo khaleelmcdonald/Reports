@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Petrol Expenditure & Rate Analysis</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --primary: #1e293b;
+            --accent: #0f766e;
+            --accent-light: #f0fdfa;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        header {
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        header h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .kpi-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+        }
+        .kpi-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .kpi-value {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0.35rem 0;
+        }
+        .kpi-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .kpi-highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        @media (min-width: 900px) {
+            .section-grid.two-col {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .card h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        ul.insights {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        ul.insights li {
+            padding-left: 1.25rem;
+            position: relative;
+            font-size: 0.95rem;
+        }
+        ul.insights li::before {
+            content: "•";
+            color: var(--accent);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            text-align: left;
+        }
+        th, td {
+            padding: 0.75rem 0.85rem;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+        tr:hover {
+            background-color: #f8fafc;
+        }
+        .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+        .note-badge {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--accent);
+            border: 1px solid #ccfbf1;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>2026 Petrol Expenditure &amp; Rate Analysis</h1>
+                <p>Period: January 18, 2026 &ndash; December 26, 2026 &bull; 22 Recorded Fill-ups</p>
+            </div>
+            <div>
+                <p><strong>Station:</strong> Fesco (100%)</p>
+            </div>
+        </header>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Total Expenditure</div>
+                <div class="kpi-value">$141,098.60</div>
+                <div class="kpi-sub">Avg <strong>$6,413.57</strong> per fill-up</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Total Volume</div>
+                <div class="kpi-value">649.15 L</div>
+                <div class="kpi-sub">Avg <strong>29.51 L</strong> per stop</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Total Distance</div>
+                <div class="kpi-value">7,195.9 km</div>
+                <div class="kpi-sub">Avg <strong>327.1 km</strong> per cycle</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Peak Rate Surge</div>
+                <div class="kpi-value">+35.57%</div>
+                <div class="kpi-sub">$178.80/L &rarr; <span class="kpi-highlight">$242.40/L</span></div>
+            </div>
+        </div>
+
+        <div class="section-grid two-col">
+            <div class="card">
+                <h2>Petrol Rate Progression ($ / Litre)</h2>
+                <div class="chart-container">
+                    <canvas id="rateChart"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <h2>Fuel Efficiency (km / L) &amp; Cost per km ($)</h2>
+                <div class="chart-container">
+                    <canvas id="efficiencyChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-grid two-col">
+            <div class="card">
+                <h2>Cost &amp; Rate Dynamics</h2>
+                <ul class="insights">
+                    <li><strong>Starting vs. Ending Rate:</strong> Opened at <strong>$178.80/L</strong> (Jan 18) and ended at <strong>$220.40/L</strong> (Dec 26), a +23.27% net increase.</li>
+                    <li><strong>Peak Pricing Window:</strong> Peaked at <strong>$242.40/L</strong> on Sep 18 before easing by 9.08% through year-end.</li>
+                    <li><strong>Geopolitical Catalyst:</strong> Rapid acceleration began after Feb 28 following US strikes on Iran, pushing rates past $200/L by early April.</li>
+                    <li><strong>Cost per Kilometre:</strong> Averaged <strong>$19.78/km</strong> (min: $15.92/km on Dec 26; max: $23.10/km on Jul 22).</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>Efficiency &amp; Refueling Patterns</h2>
+                <ul class="insights">
+                    <li><strong>Fuel Economy:</strong> Averaged <strong>11.06 km/L</strong> across all trips, ranging from <strong>9.67 km/L</strong> (Feb 06) to <strong>13.84 km/L</strong> (Dec 26).</li>
+                    <li><strong>Refueling Cadence:</strong> Filled up every <strong>16.4 days</strong> on average (shortest gap: 7 days on Apr 29; longest gap: 29 days on Jun 11).</li>
+                    <li><strong>Partial Top-Ups:</strong> Two smaller top-ups occurred in late April (18.89 L and 11.80 L) ahead of anticipated price increases.</li>
+                    <li><strong>Highest Single Spend:</strong> <strong>$7,820.30</strong> on Oct 22 for 33.165 L at $235.80/L.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Complete 2026 Fill-Up Log</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th class="num">Days Gap</th>
+                            <th class="num">Rate ($/L)</th>
+                            <th class="num">Volume (L)</th>
+                            <th class="num">Amount ($)</th>
+                            <th class="num">Distance (km)</th>
+                            <th class="num">Efficiency (km/L)</th>
+                            <th class="num">Cost/km ($)</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer>
+            2026 Petrol Expenditure Report
+        </footer>
+    </div>
+
+    <script>
+        const data = [{"date": "2026-01-18", "date_label": "Jan 18, 2026", "short_date": "Jan 18", "days_since": 18, "amount": 5841.4, "volume": 32.67, "rate": 178.8, "distance": 349.0, "efficiency": 10.68, "cost_per_km": 16.74, "location": "Fesco", "notes": "First fill up for the year"}, {"date": "2026-02-06", "date_label": "Feb 06, 2026", "short_date": "Feb 06", "days_since": 19, "amount": 6002.9, "volume": 33.22, "rate": 180.7, "distance": 321.1, "efficiency": 9.67, "cost_per_km": 18.69, "location": "Fesco", "notes": ""}, {"date": "2026-02-24", "date_label": "Feb 24, 2026", "short_date": "Feb 24", "days_since": 18, "amount": 5916.2, "volume": 32.777, "rate": 180.5, "distance": 352.7, "efficiency": 10.76, "cost_per_km": 16.77, "location": "Fesco", "notes": ""}, {"date": "2026-03-12", "date_label": "Mar 12, 2026", "short_date": "Mar 12", "days_since": 16, "amount": 6285.8, "volume": 32.927, "rate": 190.9, "distance": 335.3, "efficiency": 10.18, "cost_per_km": 18.75, "location": "Fesco", "notes": "USA bombed Iran on February 28, 2026. Fuel costs have been rising since "}, {"date": "2026-03-27", "date_label": "Mar 27, 2026", "short_date": "Mar 27", "days_since": 15, "amount": 6429.2, "volume": 32.162, "rate": 199.9, "distance": 335.2, "efficiency": 10.42, "cost_per_km": 19.18, "location": "Fesco", "notes": ""}, {"date": "2026-04-08", "date_label": "Apr 08, 2026", "short_date": "Apr 08", "days_since": 12, "amount": 6285.3, "volume": 30.75, "rate": 204.4, "distance": 377.4, "efficiency": 12.27, "cost_per_km": 16.65, "location": "Fesco", "notes": ""}, {"date": "2026-04-22", "date_label": "Apr 22, 2026", "short_date": "Apr 22", "days_since": 14, "amount": 3942.3, "volume": 18.89, "rate": 208.7, "distance": 187.3, "efficiency": 9.92, "cost_per_km": 21.05, "location": "Fesco", "notes": "Petrol increase expected tomorrow"}, {"date": "2026-04-29", "date_label": "Apr 29, 2026", "short_date": "Apr 29", "days_since": 7, "amount": 2514.7, "volume": 11.795, "rate": 213.2, "distance": 121.5, "efficiency": 10.3, "cost_per_km": 20.7, "location": "Fesco", "notes": ""}, {"date": "2026-05-13", "date_label": "May 13, 2026", "short_date": "May 13", "days_since": 14, "amount": 7206.4, "volume": 32.432, "rate": 222.2, "distance": 353.0, "efficiency": 10.88, "cost_per_km": 20.41, "location": "Fesco", "notes": ""}, {"date": "2026-06-11", "date_label": "Jun 11, 2026", "short_date": "Jun 11", "days_since": 29, "amount": 6873.7, "volume": 30.455, "rate": 225.7, "distance": 326.5, "efficiency": 10.72, "cost_per_km": 21.05, "location": "Fesco", "notes": ""}, {"date": "2026-07-01", "date_label": "Jul 01, 2026", "short_date": "Jul 01", "days_since": 20, "amount": 6800.7, "volume": 30.185, "rate": 225.3, "distance": 333.6, "efficiency": 11.05, "cost_per_km": 20.39, "location": "Fesco", "notes": ""}, {"date": "2026-07-22", "date_label": "Jul 22, 2026", "short_date": "Jul 22", "days_since": 21, "amount": 6469.1, "volume": 27.705, "rate": 233.5, "distance": 280.0, "efficiency": 10.11, "cost_per_km": 23.1, "location": "Fesco", "notes": ""}, {"date": "2026-08-06", "date_label": "Aug 06, 2026", "short_date": "Aug 06", "days_since": 15, "amount": 7452.1, "volume": 31.272, "rate": 238.3, "distance": 354.9, "efficiency": 11.35, "cost_per_km": 21.0, "location": "Fesco", "notes": ""}, {"date": "2026-08-22", "date_label": "Aug 22, 2026", "short_date": "Aug 22", "days_since": 16, "amount": 7159.6, "volume": 30.032, "rate": 238.4, "distance": 340.3, "efficiency": 11.33, "cost_per_km": 21.04, "location": "Fesco", "notes": ""}, {"date": "2026-09-03", "date_label": "Sep 03, 2026", "short_date": "Sep 03", "days_since": 12, "amount": 7692.2, "volume": 32.185, "rate": 239.0, "distance": 427.6, "efficiency": 13.29, "cost_per_km": 17.99, "location": "Fesco", "notes": ""}, {"date": "2026-09-18", "date_label": "Sep 18, 2026", "short_date": "Sep 18", "days_since": 15, "amount": 7695.5, "volume": 31.747, "rate": 242.4, "distance": 402.5, "efficiency": 12.68, "cost_per_km": 19.12, "location": "Fesco", "notes": ""}, {"date": "2026-10-10", "date_label": "Oct 10, 2026", "short_date": "Oct 10", "days_since": 22, "amount": 6598.3, "volume": 27.232, "rate": 242.3, "distance": 310.9, "efficiency": 11.42, "cost_per_km": 21.22, "location": "Fesco", "notes": ""}, {"date": "2026-10-22", "date_label": "Oct 22, 2026", "short_date": "Oct 22", "days_since": 12, "amount": 7820.3, "volume": 33.165, "rate": 235.8, "distance": 347.8, "efficiency": 10.49, "cost_per_km": 22.49, "location": "Fesco", "notes": ""}, {"date": "2026-11-08", "date_label": "Nov 08, 2026", "short_date": "Nov 08", "days_since": 17, "amount": 7342.3, "volume": 31.937, "rate": 229.9, "distance": 377.2, "efficiency": 11.81, "cost_per_km": 19.47, "location": "Fesco", "notes": ""}, {"date": "2026-11-29", "date_label": "Nov 29, 2026", "short_date": "Nov 29", "days_since": 21, "amount": 6992.4, "volume": 32.075, "rate": 218.0, "distance": 333.4, "efficiency": 10.39, "cost_per_km": 20.97, "location": "Fesco", "notes": ""}, {"date": "2026-12-13", "date_label": "Dec 13, 2026", "short_date": "Dec 13", "days_since": 14, "amount": 6045.6, "volume": 27.53, "rate": 219.6, "distance": 268.7, "efficiency": 9.76, "cost_per_km": 22.5, "location": "Fesco", "notes": ""}, {"date": "2026-12-26", "date_label": "Dec 26, 2026", "short_date": "Dec 26", "days_since": 13, "amount": 5732.6, "volume": 26.01, "rate": 220.4, "distance": 360.0, "efficiency": 13.84, "cost_per_km": 15.92, "location": "Fesco", "notes": ""}];
+
+        const tbody = document.getElementById('logBody');
+        data.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${row.date_label}</td>
+                <td class="num">${row.days_since}</td>
+                <td class="num">$${row.rate.toFixed(2)}</td>
+                <td class="num">${row.volume.toFixed(3)}</td>
+                <td class="num"><strong>$${row.amount.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></td>
+                <td class="num">${row.distance.toFixed(1)}</td>
+                <td class="num">${row.efficiency.toFixed(2)}</td>
+                <td class="num">$${row.cost_per_km.toFixed(2)}</td>
+                <td>${row.notes ? `<span class="note-badge">${row.notes}</span>` : '&mdash;'}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        new Chart(document.getElementById('rateChart'), {
+            type: 'line',
+            data: {
+                labels: data.map(d => d.short_date),
+                datasets: [{
+                    label: 'Petrol Rate ($/L)',
+                    data: data.map(d => d.rate),
+                    borderColor: '#0f766e',
+                    backgroundColor: 'rgba(15, 118, 110, 0.1)',
+                    borderWidth: 2.5,
+                    pointRadius: 3.5,
+                    pointBackgroundColor: '#0f766e',
+                    fill: true,
+                    tension: 0.25
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        ticks: { callback: value => '$' + value }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('efficiencyChart'), {
+            type: 'line',
+            data: {
+                labels: data.map(d => d.short_date),
+                datasets: [
+                    {
+                        label: 'Efficiency (km/L)',
+                        data: data.map(d => d.efficiency),
+                        borderColor: '#1e293b',
+                        backgroundColor: 'transparent',
+                        borderWidth: 2,
+                        pointRadius: 3,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Cost per km ($)',
+                        data: data.map(d => d.cost_per_km),
+                        borderColor: '#b45309',
+                        backgroundColor: 'transparent',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        pointRadius: 3,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: { display: true, text: 'km / L' }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        grid: { drawOnChartArea: false },
+                        title: { display: true, text: '$ / km' },
+                        ticks: { callback: value => '$' + value }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
